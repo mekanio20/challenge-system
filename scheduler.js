@@ -4,35 +4,31 @@ const db = require('./db');
 module.exports = (challengeBot) => {
 
   // Her gün 22:00
-  cron.schedule('0 22 * * *', () => {
+  cron.schedule('0 22 * * *', async () => {
 
-    db.all(
-      `SELECT telegram_id
-         FROM users
-        WHERE is_active = 1`,
-      async (err, rows) => {
+    let rows;
+    try {
+      rows = db.prepare(`SELECT telegram_id FROM users WHERE is_active = 1`).all();
+    } catch (err) {
+      return;
+    }
 
-        if (err) return;
+    for (const row of rows) {
 
-        for (const row of rows) {
+      try {
 
-          try {
-
-            await challengeBot.telegram.sendMessage(
-              row.telegram_id,
-              `Günlük challenge wagty geldi.
+        await challengeBot.telegram.sendMessage(
+          row.telegram_id,
+          `Günlük challenge wagty geldi.
 
 Hasabaty doldurmak üçin:
 
 /report`
-            );
+        );
 
-          } catch (e) {}
+      } catch (e) {}
 
-        }
-
-      }
-    );
+    }
 
   });
 
