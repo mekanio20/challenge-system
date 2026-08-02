@@ -6,6 +6,7 @@ const bot = new Telegraf(process.env.ACCESS_BOT_TOKEN);
 // Gerekli kanallar
 const REQUIRED_CHANNELS = [
   '@bizlife_community',
+  '@ksbtkm'
 ];
 
 function generateAccessCode() {
@@ -45,6 +46,7 @@ bot.start((ctx) => {
     'Salam!\n\nIlki bilen şu kanallary yzarlaň:',
     Markup.inlineKeyboard([
       [Markup.button.url('Biz life', 'https://t.me/bizlife_community')],
+      [Markup.button.url('KSB', 'https://t.me/ksbtkm')],
       [Markup.button.callback('Yzarladym', 'CHECK_CHANNELS')],
     ])
   );
