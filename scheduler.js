@@ -30,6 +30,8 @@ Hasabaty doldurmak üçin:
 
     }
 
-  });
+  }, {
+  timezone: "Asia/Ashgabat"
+});
 
 };
