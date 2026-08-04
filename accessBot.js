@@ -9,15 +9,15 @@ const REQUIRED_CHANNELS = [
   '@ksbtkm'
 ];
 
+// Private kanalyň chat id-si (mysal: -1001234567890)
+const PRIVATE_CHANNEL_ID = process.env.PRIVATE_CHANNEL_ID;
+
 function generateAccessCode() {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-
   let code = 'CH-';
-
   for (let i = 0; i < 6; i++) {
     code += chars[Math.floor(Math.random() * chars.length)];
   }
-
   return code;
 }
 
@@ -25,20 +25,31 @@ async function isUserSubscribed(userId) {
   for (const channel of REQUIRED_CHANNELS) {
     try {
       const member = await bot.telegram.getChatMember(channel, userId);
-
       const ok =
         member.status === 'member' ||
         member.status === 'administrator' ||
         member.status === 'creator';
-
       if (!ok) return false;
     } catch (err) {
       console.error(err);
       return false;
     }
   }
-
   return true;
+}
+
+// Private kanal üçin bir gezeklik (single-use) invite link döreder
+async function createOneTimeInviteLink(userId) {
+  try {
+    const link = await bot.telegram.createChatInviteLink(PRIVATE_CHANNEL_ID, {
+      member_limit: 1,
+      name: `access-${userId}-${Date.now()}`,
+    });
+    return link.invite_link;
+  } catch (err) {
+    console.error('Invite link döredilip bilinmedi:', err);
+    return null;
+  }
 }
 
 bot.start((ctx) => {
@@ -71,10 +82,16 @@ bot.action('CHECK_CHANNELS', async (ctx) => {
     return ctx.reply('Ýalňyşlyk ýüze çykdy.');
   }
 
+  // Her jogapda täze bir gezeklik link döredýäris (öňki link ulanylan bolsa işlemez)
+  const inviteLink = await createOneTimeInviteLink(userId);
+  const inviteLine = inviteLink
+    ? `\n\nÝapyk kanala giriş linki (diňe 1 gezek işleýär):\n${inviteLink}`
+    : '';
+
   // Daha önce kod aldıysa aynı kodu göster
   if (row && row.access_code) {
-    return ctx.reply(
-      `Siziň access kodyňyz eýýäm döredilen.\n\nKod: ${row.access_code}\n\nChallenge Bot:\n${process.env.CHALLENGE_BOT_LINK}`
+    return ctx.replyWithHTML(
+      `Siziň access kodyňyz eýýäm döredilen.\n\nKod: <code>${row.access_code}</code>\n\nChallenge Bot:\n${process.env.CHALLENGE_BOT_LINK}${inviteLine}`
     );
   }
 
@@ -92,8 +109,11 @@ bot.action('CHECK_CHANNELS', async (ctx) => {
     return ctx.reply('Kod döredilip bilinmedi.');
   }
 
-  ctx.reply(
-    `Gutlaýas!\n\nSiziň access kodyňyz: ${code}\n\nIndi şu bota giriň:\n${process.env.CHALLENGE_BOT_LINK}`
+  ctx.replyWithHTML(
+    `Gutlaýas!\n\nIndi şu bota giriň:\n${process.env.CHALLENGE_BOT_LINK}${inviteLine}\n\nSiziň access kodyňyz:`
+  );
+  ctx.replyWithHTML(
+    `<code>${code}</code>`
   );
 });
 

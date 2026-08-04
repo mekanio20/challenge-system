@@ -1,0 +1,2 @@
+- [ ] Private kanal girer yaly etmeli
+- [ ] Access kody ayratyn ugratmaly
