@@ -117,4 +117,22 @@ bot.action('CHECK_CHANNELS', async (ctx) => {
   );
 });
 
+function sendHelp(ctx) {
+  return ctx.reply(
+    'Bu bot size ýapyk kanala we challenge botuna giriş üçin access kod berýär.\n\n' +
+    'Nädip ulanmaly:\n' +
+    '1) Aşakdaky kanallary yzarlaň\n' +
+    '2) "Yzarladym" düwmesine basyň\n' +
+    '3) Size access kod we giriş linki iberiler\n\n' +
+    'Başlamak üçin: /start'
+  );
+}
+
+bot.help(sendHelp);
+
+bot.on('text', (ctx) => {
+  if (ctx.message.text.startsWith('/')) return;
+  return sendHelp(ctx);
+});
+
 module.exports = bot;

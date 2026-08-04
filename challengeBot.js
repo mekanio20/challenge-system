@@ -25,6 +25,19 @@ Mysal: CH-8F3K2L`,
   );
 });
 
+function sendHelp(ctx) {
+  return ctx.reply(
+    `Bu bot arkaly siz:
+
+- Access kodyňyzy tassyklap bilersiňiz (/start)
+- Gündelik hasabat berip bilersiňiz (/report)
+
+Ilki access koduňyz ýok bolsa, esasy bota ýüz tutuň.`
+  );
+}
+
+bot.help(sendHelp);
+
 // Günlük rapor başlat
 bot.command("report", (ctx) => {
   const telegramId = ctx.from.id;
@@ -233,7 +246,7 @@ Hasabat başlatmak üçin:
   // ======================
   // REPORT
   // ======================
-  if (!reportSessions[telegramId]) return;
+  if (!reportSessions[telegramId]) return sendHelp(ctx);
 
   const session = reportSessions[telegramId];
 
