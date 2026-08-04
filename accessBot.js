@@ -109,10 +109,10 @@ bot.action('CHECK_CHANNELS', async (ctx) => {
     return ctx.reply('Kod döredilip bilinmedi.');
   }
 
-  ctx.replyWithHTML(
+  await ctx.replyWithHTML(
     `Gutlaýas!\n\nIndi şu bota giriň:\n${process.env.CHALLENGE_BOT_LINK}${inviteLine}\n\nSiziň access kodyňyz:`
   );
-  ctx.replyWithHTML(
+  await ctx.replyWithHTML(
     `<code>${code}</code>`
   );
 });
