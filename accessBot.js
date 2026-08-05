@@ -119,7 +119,7 @@ bot.action('CHECK_CHANNELS', async (ctx) => {
 
 function sendHelp(ctx) {
   return ctx.reply(
-    'Bu bot size ýapyk kanala we challenge botuna giriş üçin access kod berýär.\n\n' +
+    'Bu bot gatnaşyjylar üçin çäklendirilen kanala we challenge botuna giriş üçin access kod berýär.\n\n' +
     'Nädip ulanmaly:\n' +
     '1) Aşakdaky kanallary yzarlaň\n' +
     '2) "Yzarladym" düwmesine basyň\n' +
